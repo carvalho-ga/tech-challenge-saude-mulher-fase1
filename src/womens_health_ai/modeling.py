@@ -62,7 +62,7 @@ def build_preprocessor(
     return ColumnTransformer(
         transformers=[
             (
-                "num",
+                "numeric",
                 Pipeline(
                     steps=[
                         ("imputer", SimpleImputer(strategy="median")),
@@ -72,7 +72,7 @@ def build_preprocessor(
                 numeric_features,
             ),
             (
-                "cat",
+                "categorical",
                 Pipeline(
                     steps=[
                         ("imputer", SimpleImputer(strategy="most_frequent")),

@@ -2,7 +2,7 @@
 
 - **Curso:** IA para Devs — Tech Challenge, Fase 1
 - **Aluno:** <preencher>
-- **Repositório:** <preencher>
+- **Repositório:** https://github.com/carvalho-ga/tech-challenge-saude-mulher-fase1
 - **Data:** 30/08/2026
 
 ## 1. Problema

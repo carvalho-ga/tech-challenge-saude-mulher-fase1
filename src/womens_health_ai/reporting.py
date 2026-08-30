@@ -137,10 +137,10 @@ def save_feature_importance(
 
 def save_logistic_coefficients(model: Pipeline) -> None:
     coefficients = model.named_steps["classifier"].coef_[0]
-    coef_df = pd.DataFrame(
+    coefficients_df = pd.DataFrame(
         {"feature": get_transformed_feature_names(model), "coefficient": coefficients}
-    ).sort_values(by="coefficient", key=lambda s: s.abs(), ascending=False)
-    coef_df.to_csv(REPORTS_DIR / "logistic_coefficients.csv", index=False)
+    ).sort_values(by="coefficient", key=lambda column: column.abs(), ascending=False)
+    coefficients_df.to_csv(REPORTS_DIR / "logistic_coefficients.csv", index=False)
 
 
 def _positive_class_values(shap_values) -> np.ndarray:
@@ -166,17 +166,17 @@ def save_shap_analysis(model: Pipeline, x_train: pd.DataFrame, x_test: pd.DataFr
 
     if isinstance(classifier, RandomForestClassifier):
         explainer = shap.TreeExplainer(classifier)
-        values = explainer.shap_values(x_test_processed)
+        shap_values = explainer.shap_values(x_test_processed)
     elif hasattr(classifier, "coef_"):
         explainer = shap.LinearExplainer(classifier, x_train_processed)
-        values = explainer.shap_values(x_test_processed)
+        shap_values = explainer.shap_values(x_test_processed)
     else:
         explainer = shap.Explainer(classifier.predict_proba, x_train_processed)
-        values = explainer(x_test_processed).values
+        shap_values = explainer(x_test_processed).values
 
     plt.figure()
     shap.summary_plot(
-        _positive_class_values(values),
+        _positive_class_values(shap_values),
         features=x_test_processed,
         feature_names=preprocessor.get_feature_names_out(),
         show=False,
