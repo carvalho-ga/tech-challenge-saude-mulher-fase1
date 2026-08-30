@@ -1,0 +1,8 @@
+feature,missing_values,missing_percentage
+Density,76,7.908428720083246
+Margin,48,4.994797086368366
+Shape,31,3.225806451612903
+Age,5,0.5202913631633715
+BI-RADS,3,0.31217481789802287
+Severity,0,0.0
+diagnosis,0,0.0
