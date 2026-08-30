@@ -1,7 +1,7 @@
 # Relatório Técnico — Classificação de risco em mamografia
 
 - **Curso:** IA para Devs — Tech Challenge, Fase 1
-- **Aluno:** <preencher>
+- **Aluno:** Gabriel Carvalho
 - **Repositório:** https://github.com/carvalho-ga/tech-challenge-saude-mulher-fase1
 - **Data:** 30/08/2026
 
